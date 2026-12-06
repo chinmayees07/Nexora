@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Nexora — Ask anything. Discover everything.">
+  <title>Nexora — AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Nexora home">
+        <span class="brand-mark">N</span>
+        <span>NEXORA</span>
+      </a>
+      <button class="new-chat" id="newChatBtn"><span>＋</span> New chat</button>
+      <div class="side-label">YOUR SPACE</div>
+      <div class="side-note">Your conversations will appear here in a future update.</div>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <span>AI system ready</span>
+        <span class="version">v1.0</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="model-pill"><span class="pulse"></span> Nexora AI <span class="chevron">⌄</span></div>
+        <div class="topbar-right"><span class="online-label">● Online</span></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="orb-wrap"><div class="orb"><span>N</span></div></div>
+          <div class="eyebrow">YOUR AI COMPANION</div>
+          <h1>Where curiosity<br><span>meets intelligence.</span></h1>
+          <p class="welcome-copy">Hello! I'm Nexora. Ask me anything, explore an idea, or let's solve something together.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain artificial intelligence in simple words."><span>✦</span><b>Learn something</b><small>Explain AI in simple words</small></button>
+            <button class="suggestion" data-prompt="Give me a creative project idea using Python."><span>⌘</span><b>Build a project</b><small>Explore a Python project idea</small></button>
+            <button class="suggestion" data-prompt="Help me create a productive study plan."><span>◷</span><b>Plan my day</b><small>Create a productive study plan</small></button>
+            <button class="suggestion" data-prompt="Write a professional email asking for an update."><span>✉</span><b>Write something</b><small>Draft a professional email</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Message Nexora..." aria-label="Message Nexora"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message"><span>↑</span></button>
+        </form>
+        <div class="disclaimer">Nexora can make mistakes. Verify important information.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
